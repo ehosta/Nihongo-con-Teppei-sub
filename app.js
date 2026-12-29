@@ -232,10 +232,10 @@ function renderSubtitleRows(entries) {
     const fragment = subtitleTemplateEl.content.cloneNode(true);
     fragment.querySelector(".subtitle-row").dataset.start = String(entry.start);
     fragment.querySelector(".subtitle-row").dataset.end = String(entry.end);
+    fragment.querySelector(".subtitle-row").dataset.index = String(subtitleRowEls.length);
     fragment.querySelector(".subtitle-ts").textContent = entry.ts;
     fragment.querySelector(".subtitle-jp").innerHTML = entry.jp_html;
     fragment.querySelector(".subtitle-en").innerHTML = escapeHtml(entry.en).replaceAll("\n", "<br>");
-    fragment.querySelector(".subtitle-zh").innerHTML = escapeHtml(entry.zh).replaceAll("\n", "<br>");
     subtitleListEl.appendChild(fragment);
     subtitleRowEls.push(subtitleListEl.lastElementChild);
   }
@@ -356,6 +356,7 @@ async function loadEpisode(meta) {
   renderSubtitleRows(currentEpisode.entries);
   syncSubtitleToTime(0);
   setStatus("Ready.");
+  document.dispatchEvent(new CustomEvent("episode-loaded", { detail: { episode: currentEpisode } }));
 }
 
 async function boot() {

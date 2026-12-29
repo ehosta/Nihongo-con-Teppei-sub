@@ -344,7 +344,7 @@ body.media-video #video-player {
 
 .subtitle-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   border-bottom: 1px solid #ebdfbc;
   transition: background 120ms ease;
   scroll-margin-block: 24px;
@@ -358,24 +358,77 @@ body.media-video #video-player {
   background: var(--accent-soft);
 }
 
-.subtitle-jp-cell,
-.subtitle-trans-cell {
-  padding: 12px 14px;
+/* English sits right under its Japanese line, so the eyes go down, not across. */
+.subtitle-jp-cell {
+  padding: 12px 18px 0;
 }
 
 .subtitle-trans-cell {
-  border-left: 1px solid #ebdfbc;
+  padding: 0 18px 12px;
 }
 
-.subtitle-row.active .subtitle-jp-cell {
-  border-left: 4px solid var(--accent);
-  padding-left: 10px;
+.subtitle-row.active {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.subtitle-ts-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  min-height: 16px;
 }
 
 .subtitle-ts {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
   font-size: 10px;
   color: #b3a88a;
-  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.subtitle-ts:hover {
+  color: #7a5d0a;
+  text-decoration: underline;
+}
+
+.subtitle-note-button {
+  border: none;
+  background: none;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1;
+  color: #b3a88a;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.subtitle-row:hover .subtitle-note-button,
+.subtitle-row.active .subtitle-note-button,
+.subtitle-note-button:focus-visible {
+  opacity: 1;
+}
+
+.subtitle-note-button:hover {
+  color: #7a5d0a;
+}
+
+.subtitle-note-count {
+  border: 1px solid #b7d3c0;
+  background: #e9f5ec;
+  color: #3e6b4c;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.subtitle-row.has-note:not(.active) {
+  box-shadow: inset 3px 0 0 #8fbf9f;
 }
 
 .subtitle-jp {
@@ -388,15 +441,10 @@ body.media-video #video-player {
   color: #8c8574;
 }
 
-.subtitle-en,
-.subtitle-zh {
-  font-size: 13px;
+.subtitle-en {
+  font-size: 14px;
   line-height: 1.6;
   color: #39342a;
-}
-
-.subtitle-zh {
-  margin-top: 6px;
 }
 
 body.hide-furigana .subtitle-jp {
@@ -405,6 +453,326 @@ body.hide-furigana .subtitle-jp {
 
 body.hide-furigana .subtitle-jp rt {
   display: none;
+}
+
+/* ---------- notes drawer ---------- */
+
+body.notes-open .app-shell {
+  grid-template-columns: 280px minmax(0, 1fr) 340px;
+}
+
+.notes-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 20px 16px;
+  border-left: 1px solid var(--border);
+  background: rgba(255, 252, 243, 0.92);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+body.notes-open .notes-drawer {
+  display: flex;
+}
+
+body.notes-open #notes-toggle {
+  border-color: var(--accent);
+  background: #fff6d6;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notes-icon-button {
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.note-form {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.note-form-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.note-form-mode {
+  color: var(--muted);
+  flex: 1 1 auto;
+}
+
+.note-form-line {
+  font-size: 13px;
+  color: #6c6350;
+  line-height: 1.5;
+}
+
+.note-form-line:empty {
+  display: none;
+}
+
+.note-form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 70px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: var(--text);
+}
+
+.note-form textarea:focus,
+.notes-search:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.note-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.note-hint {
+  flex: 1 1 auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.note-time {
+  border: 1px solid #e6dbb8;
+  background: #fff9e8;
+  color: #7a5d0a;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.note-time:hover {
+  border-color: var(--accent);
+}
+
+.note-link-button {
+  border: none;
+  background: none;
+  padding: 2px 0;
+  font-size: 12px;
+  color: #7a5d0a;
+  cursor: pointer;
+}
+
+.note-link-button:hover {
+  text-decoration: underline;
+}
+
+.note-link-button.danger {
+  color: #a5462e;
+}
+
+.note-primary-button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notes-scope {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.notes-search {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.notes-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notes-tags:empty {
+  display: none;
+}
+
+.note-tag {
+  border: 1px solid #b7d3c0;
+  background: #e9f5ec;
+  color: #3e6b4c;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notes-list {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.notes-empty {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 2px;
+}
+
+.note-item {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.note-item.editing {
+  border-color: var(--accent);
+  background: #fff6d6;
+}
+
+.note-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.note-episode {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 120px;
+}
+
+.note-date {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.note-line {
+  font-size: 13px;
+  color: #6c6350;
+  border-left: 3px solid #ebdfbc;
+  padding-left: 8px;
+  line-height: 1.5;
+}
+
+.note-body {
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-body .note-tag {
+  padding: 0 6px;
+  font-size: 13px;
+}
+
+.note-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.notes-storage {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.notes-storage[data-state="ok"]::before {
+  content: "● ";
+  color: #5a9a6c;
+}
+
+.notes-storage[data-state="saving"]::before {
+  content: "● ";
+  color: var(--accent);
+}
+
+.notes-storage[data-state="error"] {
+  color: #a5462e;
+}
+
+.notes-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  body.notes-open .app-shell {
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  body.notes-open .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-drawer {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: min(75dvh, 640px);
+    z-index: 20;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 40px rgba(98, 82, 32, 0.18);
+    padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+
+  .subtitle-note-button {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -499,13 +867,7 @@ body.hide-furigana .subtitle-jp rt {
   }
 
   .subtitle-row {
-    grid-template-columns: 1fr;
     scroll-margin-block: 16px;
-  }
-
-  .subtitle-trans-cell {
-    border-left: none;
-    border-top: 1px solid #ebdfbc;
   }
 
   .subtitle-jp {
@@ -513,9 +875,8 @@ body.hide-furigana .subtitle-jp rt {
     line-height: 2;
   }
 
-  .subtitle-en,
-  .subtitle-zh {
-    font-size: 12px;
+  .subtitle-en {
+    font-size: 13px;
     line-height: 1.55;
   }
 }
@@ -525,9 +886,12 @@ body.hide-furigana .subtitle-jp rt {
     padding: 14px 12px calc(env(safe-area-inset-bottom, 0px) + 14px);
   }
 
-  .subtitle-jp-cell,
+  .subtitle-jp-cell {
+    padding: 11px 14px 0;
+  }
+
   .subtitle-trans-cell {
-    padding: 11px 12px;
+    padding: 0 14px 11px;
   }
 
   .episode-button {

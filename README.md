@@ -6,7 +6,7 @@ This site lets you:
 
 - play podcast episodes in the browser
 - read synchronized subtitles while listening
-- view **Japanese + English + Simplified Chinese** together
+- view **Japanese + English** together
 - toggle **furigana** on and off
 - browse episodes with a simple study-friendly interface
 
@@ -24,7 +24,7 @@ The audio is loaded from the original podcast source, and the subtitle data is g
 
 ## Features
 
-- synchronized trilingual subtitles
+- synchronized Japanese / English subtitles
 - furigana toggle
 - episode list with pagination
 - mobile-friendly layout
@@ -49,6 +49,24 @@ Then open:
 ```text
 http://127.0.0.1:8000
 ```
+
+## Study Notes (local)
+
+Press **N** while listening (or click ✎ on a subtitle line) to write a note at the
+current timestamp. Notes keep the Japanese line, support `#tags`, are searchable,
+and clicking a note's time jumps back to that moment (even in another episode).
+
+To save notes to a file on disk instead of only in the browser, start the
+bundled local server:
+
+```bash
+python3 serve.py
+```
+
+Notes are then written to `notes/notes.json` (git-ignored), with one daily
+backup in `notes/backups/`. Use `--notes <path>` to store them elsewhere and
+`--port` to change the port. With a plain static server the notes fall back to
+the browser's localStorage; JSON / Markdown export and import work in both modes.
 
 ## Repository Structure
 

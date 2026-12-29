@@ -41,6 +41,7 @@
         <div class="player-controls">
           <button id="auto-next-toggle" class="toggle-button" type="button">Auto next: OFF</button>
           <button id="furigana-toggle" class="toggle-button" type="button">Furigana: ON</button>
+          <button id="notes-toggle" class="toggle-button" type="button" aria-expanded="false" title="Notes (N = new note at current time)">Notes</button>
         </div>
       </header>
 
@@ -52,21 +53,63 @@
 
       <section id="subtitle-list" class="subtitle-list"></section>
     </main>
+
+    <aside id="notes-drawer" class="notes-drawer" aria-label="Notes" aria-hidden="true">
+      <div class="notes-header">
+        <div class="panel-title">Notes</div>
+        <button id="notes-close" class="notes-icon-button" type="button" aria-label="Close notes">×</button>
+      </div>
+
+      <form id="note-form" class="note-form" autocomplete="off">
+        <div class="note-form-meta">
+          <button id="note-form-time" class="note-time" type="button" title="Jump to this time">00:00</button>
+          <span id="note-form-mode" class="note-form-mode">New note</span>
+          <button id="note-capture" class="note-link-button" type="button" title="Set time to the current playback position">⟳ current time</button>
+        </div>
+        <div id="note-form-line" class="note-form-line"></div>
+        <textarea id="note-text" rows="3" placeholder="What did you notice? Use #tags (e.g. #grammar #vocab #review)"></textarea>
+        <div class="note-form-actions">
+          <span class="note-hint">Ctrl+Enter to save · Esc to cancel</span>
+          <button id="note-cancel" class="note-link-button" type="button" hidden>Cancel</button>
+          <button id="note-save" class="note-primary-button" type="submit">Save</button>
+        </div>
+      </form>
+
+      <div class="notes-scope" role="tablist">
+        <button class="filter-button active" type="button" data-scope="episode">This episode</button>
+        <button class="filter-button" type="button" data-scope="all">All notes</button>
+      </div>
+      <input id="notes-search" class="notes-search" type="search" placeholder="Search text or #tag">
+      <div id="notes-tags" class="notes-tags"></div>
+      <div id="notes-list" class="notes-list"></div>
+
+      <div id="notes-storage" class="notes-storage" data-state="browser"></div>
+      <div class="notes-footer">
+        <button id="notes-export-json" class="note-link-button" type="button">Export JSON</button>
+        <button id="notes-export-md" class="note-link-button" type="button">Export Markdown</button>
+        <button id="notes-import-button" class="note-link-button" type="button">Import</button>
+        <input id="notes-import" type="file" accept="application/json,.json" hidden>
+      </div>
+    </aside>
   </div>
 
   <template id="subtitle-row-template">
     <article class="subtitle-row">
       <div class="subtitle-jp-cell">
-        <div class="subtitle-ts"></div>
+        <div class="subtitle-ts-line">
+          <button class="subtitle-ts" type="button" title="Jump here"></button>
+          <button class="subtitle-note-button" type="button" title="Add a note at this line">✎</button>
+          <span class="subtitle-note-count" hidden></span>
+        </div>
         <div class="subtitle-jp"></div>
       </div>
       <div class="subtitle-trans-cell">
         <div class="subtitle-en"></div>
-        <div class="subtitle-zh"></div>
       </div>
     </article>
   </template>
 
   <script src="./app.js"></script>
+  <script src="./notes.js"></script>
 </body>
 </html>
